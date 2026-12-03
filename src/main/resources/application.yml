@@ -30,7 +30,7 @@ spring:
               filters:
                 - StripPrefix=1
 jwt:
-  secret: ${JWT_SECRET}
+  secret: R8vK2mQ9xL4pN7wT5yH3cF6jB1dG0sA8uE2zM9qW4kX7nP5rC3vJ6hL1tY8bD0f
 
 server:
   port: 8080
