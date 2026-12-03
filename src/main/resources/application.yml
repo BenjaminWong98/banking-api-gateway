@@ -1,34 +1,36 @@
 spring:
+  application:
+    name: gateway-service
   cloud:
     gateway:
       server:
         webflux:
+          httpclient:
+            connect-timeout: 2000
+            response-timeout: 5s
           routes:
             - id: auth-service
-              uri: http://localhost:8081
+              uri: ${AUTH_SERVICE_URL:http://localhost:8081}
               predicates:
                 - Path=/auths/**
               filters:
                 - StripPrefix=1
 
             - id: user-service
-              uri: http://localhost:8082
+              uri: ${USER_SERVICE_URL:http://localhost:8082}
               predicates:
                 - Path=/users/**
               filters:
                 - StripPrefix=1
 
             - id: transaction-service
-              uri: http://localhost:8083
+              uri: ${PAYMENT_SERVICE_URL:http://localhost:8083}
               predicates:
                 - Path=/transaction/**
               filters:
                 - StripPrefix=1
-#  security:
-#    oauth2:
-#      resourceserver:
-#        jwt:
-#          secret-key: my-super-secret-key-change-this
+jwt:
+  secret: ${JWT_SECRET}
 
 server:
   port: 8080
@@ -37,8 +39,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: "*"
-
-logging:
-  level:
-    org.springframework.cloud.gateway: DEBUG
+        include: health,info
