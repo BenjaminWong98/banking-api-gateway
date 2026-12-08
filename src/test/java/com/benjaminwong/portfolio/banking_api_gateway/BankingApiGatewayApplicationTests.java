@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"jwt.secret=integration-test-only-01234567890123456789",
+				"logging.level.banking.http.downstream.gateway=INFO",
 				"logging.file.name=target/gateway-test-logs/gateway.log",
 				"banking.logging.downstream.file-name=target/gateway-test-logs/gateway-downstream.log"})
 class BankingApiGatewayApplicationTests {
@@ -70,10 +71,14 @@ class BankingApiGatewayApplicationTests {
 	}
 
 	@Test void successfulProxyAttemptIsFlushedToTheDownstreamFile() throws IOException {
-		client().post().uri("/auths/login?secret=hidden").header("X-Test-Success", "true").header("traceparent", PARENT)
+		String trace = java.util.UUID.randomUUID().toString().replace("-", "");
+		client().post().uri("/auths/login?secret=hidden").header("X-Test-Success", "true")
+				.header("traceparent", "00-" + trace + "-" + SPAN + "-01")
 				.exchange().expectStatus().isOk();
-		assertThat(Files.readString(LOGS.resolve("gateway-downstream.log"))).contains("auth-service", "status=\"200\"", TRACE)
-				.doesNotContain("secret=hidden");
+		String downstream = Files.readString(LOGS.resolve("gateway-downstream.log"));
+		assertThat(downstream.lines().toList()).anySatisfy(line ->
+				assertThat(line).contains("Downstream HTTP attempt completed", "target=\"auth-service\"", "status=\"200\"", trace));
+		assertThat(downstream).doesNotContain("secret=hidden");
 		assertThat(Files.readString(LOGS.resolve("gateway.log"))).doesNotContain("Downstream HTTP attempt completed");
 	}
 
