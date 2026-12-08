@@ -26,3 +26,7 @@ java -jar target/banking-api-gateway-0.0.1-SNAPSHOT.jar
 ```
 
 Route and timeout defaults are in [application.yml](src/main/resources/application.yml). Start the corresponding backend to exercise a route. The gateway tests cover authentication errors, downstream response forwarding, trace propagation, and an upstream disconnect.
+
+## Logging
+
+The gateway inherits the [shared logging defaults](../banking-common-utils/docs/logging.md). Application events go to `logs/gateway-service.log`; outbound HTTP proxy attempts go to `logs/gateway-service-downstream.log`. The `container` profile emits both categories as JSON on stdout and moves the readable files to `/var/log/banking`.

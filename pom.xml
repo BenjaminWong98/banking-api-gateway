@@ -16,6 +16,10 @@
 	<dependencies>
 		<dependency>
 			<groupId>com.benjaminwong.portfolio</groupId>
+			<artifactId>common-logging</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.benjaminwong.portfolio</groupId>
 			<artifactId>common-response-webflux</artifactId>
 		</dependency>
 		<dependency>

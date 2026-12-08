@@ -11,21 +11,29 @@ import reactor.core.publisher.Mono;
 import reactor.netty.DisposableServer;
 import reactor.netty.http.server.HttpServer;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "jwt.secret=integration-test-only-01234567890123456789")
+        properties = {"jwt.secret=integration-test-only-01234567890123456789",
+				"logging.file.name=target/gateway-test-logs/gateway.log",
+				"banking.logging.downstream.file-name=target/gateway-test-logs/gateway-downstream.log"})
 class BankingApiGatewayApplicationTests {
 
 	private static final String TRACE = "4bf92f3577b34da6a3ce929d0e0e4736";
 	private static final String SPAN = "00f067aa0ba902b7";
 	private static final String PARENT = "00-" + TRACE + "-" + SPAN + "-01";
+	private static final Path LOGS = Path.of("target/gateway-test-logs");
 	private static final DisposableServer AUTH = HttpServer.create().host("127.0.0.1").port(0)
 			.handle((request, response) -> {
 				if (request.uri().equals("/register")) {
 					response.withConnection(connection -> connection.dispose());
 					return Mono.empty();
 				}
+				if ("true".equals(request.requestHeaders().get("X-Test-Success"))) return response.status(200).send();
 				return response.status(401).header("Content-Type", "application/json")
 					.header("X-Test-Received-Traceparent", request.requestHeaders().get("traceparent", "missing"))
 					.sendString(Mono.just("""
@@ -55,9 +63,18 @@ class BankingApiGatewayApplicationTests {
 				.jsonPath("$.spanId").isEqualTo("auth-span");
 	}
 
-	@Test void upstreamDisconnectBecomesAGatewayError() {
+	@Test void upstreamDisconnectBecomesAGatewayError() throws IOException {
 		client().post().uri("/auths/register").exchange().expectStatus().isEqualTo(502)
 				.expectBody().jsonPath("$.serviceId").isEqualTo("gateway-service").jsonPath("$.code").isEqualTo("HTTP-502");
+		assertThat(Files.readString(LOGS.resolve("gateway-downstream.log"))).contains("failure=", "PrematureCloseException");
+	}
+
+	@Test void successfulProxyAttemptIsFlushedToTheDownstreamFile() throws IOException {
+		client().post().uri("/auths/login?secret=hidden").header("X-Test-Success", "true").header("traceparent", PARENT)
+				.exchange().expectStatus().isOk();
+		assertThat(Files.readString(LOGS.resolve("gateway-downstream.log"))).contains("auth-service", "status=\"200\"", TRACE)
+				.doesNotContain("secret=hidden");
+		assertThat(Files.readString(LOGS.resolve("gateway.log"))).doesNotContain("Downstream HTTP attempt completed");
 	}
 
 	private WebTestClient client() { return WebTestClient.bindToServer().baseUrl("http://localhost:" + port).build(); }
