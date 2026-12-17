@@ -110,4 +110,27 @@
 		</plugins>
 	</build>
 
+	<profiles>
+		<profile>
+			<id>local</id>
+			<properties>
+				<local.dev>true</local.dev>
+			</properties>
+			<!-- Disable GitHub Packages repository for local development.
+			     Parent POM and BOM resolve from local ~/.m2/repository (after mvn install). -->
+			<repositories>
+				<repository>
+					<id>github</id>
+					<url>https://maven.pkg.github.com/BenjaminWong98/*</url>
+					<releases>
+						<enabled>false</enabled>
+					</releases>
+					<snapshots>
+						<enabled>false</enabled>
+					</snapshots>
+				</repository>
+			</repositories>
+		</profile>
+	</profiles>
+
 </project>
