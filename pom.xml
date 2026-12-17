@@ -7,11 +7,33 @@
 		<groupId>com.benjaminwong.portfolio</groupId>
 		<artifactId>banking-parent-pom</artifactId>
 		<version>0.0.1-SNAPSHOT</version>
-		<relativePath>../banking-parent-pom/pom.xml</relativePath>
+		<!-- Remove relativePath to pull from GitHub Packages -->
 	</parent>
 
 	<artifactId>banking-api-gateway</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
+
+	<!-- GitHub Packages Repository -->
+	<repositories>
+		<repository>
+			<id>github</id>
+			<name>GitHub Packages</name>
+			<url>https://maven.pkg.github.com/BenjaminWong98/*</url>
+		</repository>
+	</repositories>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- BOM from GitHub Packages -->
+			<dependency>
+				<groupId>com.benjaminwong.portfolio</groupId>
+				<artifactId>banking-dependencies-bom</artifactId>
+				<version>0.0.1-SNAPSHOT</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 
 	<dependencies>
 		<dependency>
