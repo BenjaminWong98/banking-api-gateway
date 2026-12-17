@@ -20,6 +20,7 @@ import java.nio.charset.StandardCharsets;
 
 @Configuration
 @EnableWebFluxSecurity
+@Profile("!local")
 public class SecurityConfig {
 
     @Bean
