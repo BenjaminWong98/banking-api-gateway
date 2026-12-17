@@ -127,6 +127,21 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Create Maven settings for GitHub Packages
+        run: |
+          mkdir -p .m2
+          cat > .m2/settings.xml <<EOF
+          <settings>
+            <servers>
+              <server>
+                <id>github</id>
+                <username>${{ github.actor }}</username>
+                <password>${{ secrets.GITHUB_TOKEN }}</password>
+              </server>
+            </servers>
+          </settings>
+          EOF
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
