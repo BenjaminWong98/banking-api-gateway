@@ -3,9 +3,10 @@ FROM maven:3.9.9-eclipse-temurin-21-alpine AS builder
 
 WORKDIR /app
 
-# Configure Maven to use GitHub Packages
-RUN mkdir -p /root/.m2
-COPY .m2/settings.xml /root/.m2/settings.xml
+# Configure Maven settings for GitHub Packages (created at build time if not mounted from local)
+RUN mkdir -p /root/.m2 && \
+    [ ! -f /root/.m2/settings.xml ] && \
+    echo '<settings><servers><server><id>github</id><username>${GITHUB_ACTOR}</username><password>${GITHUB_TOKEN}</password></server></servers></settings>' > /root/.m2/settings.xml || true
 
 # Copy only service POM first (for dependency caching)
 COPY pom.xml .
