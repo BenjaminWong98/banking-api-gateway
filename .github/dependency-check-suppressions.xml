@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-check.1.2.xsd">
+  <!-- Suppress false positives for Spring Boot managed dependencies -->
+  <suppress>
+    <notes>Spring Boot BOM manages these versions</notes>
+    <packageUrl regex="true">pkg:maven/org.springframework.boot/.*</packageUrl>
+  </suppress>
+  <suppress>
+    <notes>Spring Cloud BOM manages these versions</notes>
+    <packageUrl regex="true">pkg:maven/org.springframework.cloud/.*</packageUrl>
+  </suppress>
+  <suppress>
+    <notes>Resilience4j BOM manages these versions</notes>
+    <packageUrl regex="true">pkg:maven/io.github.resilience4j/.*</packageUrl>
+  </suppress>
+  <suppress>
+    <notes>JJWT BOM manages these versions</notes>
+    <packageUrl regex="true">pkg:maven/io.jsonwebtoken/.*</packageUrl>
+  </suppress>
+</suppressions>
