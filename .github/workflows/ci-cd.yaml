@@ -213,7 +213,14 @@ jobs:
           cache: maven
 
       - name: Run OWASP Dependency Check (Maven Plugin)
-        run: mvn -B org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7 -DsuppressionFiles=.github/dependency-check-suppressions.xml
+        run: |
+          mvn -B org.owasp:dependency-check-maven:check \
+            -DfailBuildOnCVSS=7 \
+            -DsuppressionFiles=.github/dependency-check-suppressions.xml \
+            -DnvdApiUrl="https://services.nvd.nist.gov/rest/json/cves/2.0" \
+            -DnvdApiKey="" \
+            -DautoUpdate=false \
+            -DupdateOnly=false
 
       - name: Run SpotBugs
         uses: spotbugs/spotbugs-github-action@v3
