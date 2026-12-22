@@ -212,6 +212,14 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
+      - name: Cache Dependency Check Data
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/dependency-check-data
+          key: dependency-check-data-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            dependency-check-data-${{ runner.os }}-
+
       - name: Run OWASP Dependency Check (Maven Plugin)
         run: |
           mvn -B org.owasp:dependency-check-maven:check \
@@ -219,7 +227,7 @@ jobs:
             -DsuppressionFiles=.github/dependency-check-suppressions.xml \
             -DnvdApiUrl="https://services.nvd.nist.gov/rest/json/cves/2.0" \
             -DnvdApiKey="${{ secrets.NVD_API_KEY }}" \
-            -DautoUpdate=false \
+            -DautoUpdate=true \
             -DupdateOnly=false \
             -DdataDirectory="${{ runner.temp }}/dependency-check-data"
         env:
