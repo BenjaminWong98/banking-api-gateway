@@ -212,16 +212,8 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Run OWASP Dependency Check
-        uses: dependency-check/Dependency-Check_Action@main
-        with:
-          project: 'banking-api-gateway'
-          path: '.'
-          format: 'HTML'
-          out: 'reports'
-          args: >
-            --failOnCVSS 7
-            --suppression .github/dependency-check-suppressions.xml
+      - name: Run OWASP Dependency Check (Maven Plugin)
+        run: mvn -B org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7 -DsuppressionFiles=.github/dependency-check-suppressions.xml
 
       - name: Run SpotBugs
         uses: spotbugs/spotbugs-github-action@v3
