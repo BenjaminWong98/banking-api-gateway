@@ -218,9 +218,11 @@ jobs:
             -DfailBuildOnCVSS=7 \
             -DsuppressionFiles=.github/dependency-check-suppressions.xml \
             -DnvdApiUrl="https://services.nvd.nist.gov/rest/json/cves/2.0" \
-            -DnvdApiKey="" \
-            -DautoUpdate=false \
+            -DnvdApiKey="${{ secrets.NVD_API_KEY }}" \
+            -DautoUpdate=true \
             -DupdateOnly=false
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
 
       - name: Run SpotBugs
         uses: spotbugs/spotbugs-github-action@v3
