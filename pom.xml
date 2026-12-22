@@ -111,8 +111,38 @@
 			     Parent POM and BOM resolve from local ~/.m2/repository (after mvn install). -->
 			<repositories>
 				<repository>
-					<id>github</id>
-					<url>https://maven.pkg.github.com/BenjaminWong98/*</url>
+					<id>github-parent-pom</id>
+					<url>https://maven.pkg.github.com/BenjaminWong98/banking-parent-pom</url>
+					<releases>
+						<enabled>false</enabled>
+					</releases>
+					<snapshots>
+						<enabled>false</enabled>
+					</snapshots>
+				</repository>
+				<repository>
+					<id>github-dependencies-bom</id>
+					<url>https://maven.pkg.github.com/BenjaminWong98/banking-dependencies-bom</url>
+					<releases>
+						<enabled>false</enabled>
+					</releases>
+					<snapshots>
+						<enabled>false</enabled>
+					</snapshots>
+				</repository>
+				<repository>
+					<id>github-models</id>
+					<url>https://maven.pkg.github.com/BenjaminWong98/banking-models</url>
+					<releases>
+						<enabled>false</enabled>
+					</releases>
+					<snapshots>
+						<enabled>false</enabled>
+					</snapshots>
+				</repository>
+				<repository>
+					<id>github-common-utils</id>
+					<url>https://maven.pkg.github.com/BenjaminWong98/banking-common-utils</url>
 					<releases>
 						<enabled>false</enabled>
 					</releases>
