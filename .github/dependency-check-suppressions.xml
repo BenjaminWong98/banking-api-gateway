@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-check.1.2.xsd"
-              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-              xsi:schemaLocation="https://jeremylong.github.io/DependencyCheck/dependency-check.1.2.xsd https://jeremylong.github.io/DependencyCheck/dependency-check.1.2.xsd">
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-check.1.2.xsd">
   <!-- Suppress false positives for Spring Boot BOM transitive dependencies -->
   <suppress>
     <notes>Spring Boot BOM manages these versions</notes>

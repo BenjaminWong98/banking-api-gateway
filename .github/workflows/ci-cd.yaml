@@ -219,8 +219,9 @@ jobs:
             -DsuppressionFiles=.github/dependency-check-suppressions.xml \
             -DnvdApiUrl="https://services.nvd.nist.gov/rest/json/cves/2.0" \
             -DnvdApiKey="${{ secrets.NVD_API_KEY }}" \
-            -DautoUpdate=true \
-            -DupdateOnly=false
+            -DautoUpdate=false \
+            -DupdateOnly=false \
+            -DdataDirectory="${{ runner.temp }}/dependency-check-data"
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
 
